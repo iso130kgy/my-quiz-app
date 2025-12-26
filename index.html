@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>画像選択クイズ</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f9f9f9; padding: 20px; }
+        .quiz-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        .choices { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        
+        .choice-btn { cursor: pointer; border: 4px solid #eee; border-radius: 10px; transition: 0.3s; width: 200px; height: 150px; object-fit: cover; }
+        .choice-btn:hover { transform: scale(1.05); border-color: #ccc; }
+        
+        /* メッセージの色は常に黒にする設定 */
+        #result-message { margin-top: 30px; font-size: 1.5rem; font-weight: bold; color: #333; min-height: 1.6em; }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <p>１２月２９日生まれの人はだれ？</p>
+
+        <div class="choices">
+            <img src="image1.jpg" class="choice-btn" onclick="check('風呂へ行け。')" alt="選択肢1">
+            
+            <img src="image2.jpg" class="choice-btn" onclick="check('テレビの裏を見て。')" alt="選択肢2">
+            
+            <img src="image3.jpg" class="choice-btn" onclick="check('ルンバを探して。')" alt="選択肢3">
+        </div>
+
+        <div id="result-message"></div>
+    </div>
+
+    <script>
+        function check(message) {
+            const msgArea = document.getElementById("result-message");
+            // 渡されたメッセージをそのまま表示するだけ
+            msgArea.innerText = message;
+        }
+    </script>
+</body>
+</html>
